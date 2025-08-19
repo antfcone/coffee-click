@@ -50,9 +50,9 @@ export function useAuth() {
             
             setUser(authUser);
             setError(null);
-          } catch (err: any) {
+          } catch (err: unknown) {
             console.error('Erro ao obter token:', err);
-            setError(err.message);
+            setError(err instanceof Error ? err.message : 'Erro desconhecido');
             setUser(null);
           }
         } else {
@@ -64,7 +64,7 @@ export function useAuth() {
       },
       (error) => {
         console.error('Erro na autenticação:', error);
-        setError(error.message);
+        setError(error instanceof Error ? error.message : 'Erro desconhecido');
         setUser(null);
         setLoading(false);
       }
@@ -77,9 +77,9 @@ export function useAuth() {
     try {
       await signOut(auth);
       setUser(null);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Erro ao fazer logout:', error);
-      setError(error.message);
+      setError(error instanceof Error ? error.message : 'Erro desconhecido');
     }
   };
 
@@ -101,9 +101,9 @@ export function useAuth() {
       
       setUser(updatedUser);
       return token;
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Erro ao renovar token:', error);
-      setError(error.message);
+      setError(error instanceof Error ? error.message : 'Erro desconhecido');
       return null;
     }
   };

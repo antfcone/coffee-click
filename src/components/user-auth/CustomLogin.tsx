@@ -9,13 +9,14 @@ import {
   GoogleAuthProvider,
   UserCredential 
 } from 'firebase/auth';
-import { useRouter } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 
 export default function CustomLogin() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSignUp, setIsSignUp] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { lang } = useParams();
   const [error, setError] = useState('');
   const router = useRouter();
 
@@ -32,12 +33,10 @@ export default function CustomLogin() {
       } else {
         result = await signInWithEmailAndPassword(auth, email, password);
       }
-      
-      console.log('Auth success:', result.user);
-      router.push('/');
-    } catch (error: any) {
+      router.push(`${lang}/oneboarding`);
+    } catch (error: unknown) {
       console.error('Auth error:', error);
-      setError(error.message);
+      setError(error instanceof Error ? error.message : 'Erro desconhecido');
     } finally {
       setLoading(false);
     }
@@ -51,9 +50,10 @@ export default function CustomLogin() {
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(auth, provider);
       console.log('Google sign in success:', result.user);
-    } catch (error: any) {
+      router.push('/');
+      } catch (error: unknown) {
       console.error('Google sign in error:', error);
-      setError(error.message);
+      setError(error instanceof Error ? error.message : 'Erro desconhecido');
     } finally {
       setLoading(false);
     }

@@ -14,7 +14,7 @@ export default function ProtectedRoute({
   children, 
   redirectTo = '/login' 
 }: ProtectedRouteProps) {
-  const { user, loading, isAuthenticated } = useAuth();
+  const {loading, isAuthenticated } = useAuth();
   const router = useRouter();
 
   useEffect(() => {

@@ -3,7 +3,7 @@ import { getIdToken } from 'firebase/auth';
 
 interface ApiOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
-  body?: any;
+  body?: unknown;
   headers?: Record<string, string>;
 }
 
@@ -51,11 +51,11 @@ export const api = {
     authenticatedApiCall(url, { method: 'GET', headers }),
 
   // POST com autenticação
-  post: (url: string, body: any, headers?: Record<string, string>) =>
+  post: (url: string, body: unknown, headers?: Record<string, string>) =>
     authenticatedApiCall(url, { method: 'POST', body, headers }),
 
   // PUT com autenticação
-  put: (url: string, body: any, headers?: Record<string, string>) =>
+  put: (url: string, body: unknown, headers?: Record<string, string>) =>
     authenticatedApiCall(url, { method: 'PUT', body, headers }),
 
   // DELETE com autenticação

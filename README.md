@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coffee Click ☕
 
-## Getting Started
+Uma aplicação moderna para descobrir e explorar cafés artesanais de alta qualidade.
 
-First, run the development server:
+## 🚀 Funcionalidades
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Autenticação de usuários** com Firebase
+- **Listagem de cafés** com informações detalhadas
+- **Sistema de filtros** por nome, nível de torra e origem
+- **Interface responsiva** com design moderno e soft
+- **Integração GraphQL** com AWS AppSync
+- **Componentes reutilizáveis** bem estruturados
+
+## 🛠️ Tecnologias
+
+- **Frontend**: Next.js 15, React 19, TypeScript
+- **Estilização**: Tailwind CSS
+- **Autenticação**: Firebase
+- **API**: GraphQL (AWS AppSync)
+- **Ícones**: Componentes SVG personalizados
+
+## 📁 Estrutura do Projeto
+
+```
+src/
+├── api/
+│   └── coffee/           # API para cafés
+├── app/                  # Páginas da aplicação
+│   ├── home/            # Página principal
+│   ├── login/           # Página de login
+│   └── profile/         # Página de perfil
+├── components/           # Componentes reutilizáveis
+│   ├── auth/            # Componentes de autenticação
+│   ├── coffee/          # Componentes relacionados a cafés
+│   ├── icons/           # Ícones SVG personalizados
+│   ├── layout/          # Componentes de layout
+│   └── user-auth/       # Componentes de usuário
+├── config/               # Configurações (Firebase)
+├── contexts/             # Contextos React (Auth)
+├── hooks/                # Hooks personalizados
+├── types/                # Definições de tipos TypeScript
+└── utils/                # Utilitários
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎨 Design System
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Cores principais**: Tons de âmbar e laranja para representar café
+- **Estilo**: Design moderno, soft e minimalista
+- **Responsividade**: Layout adaptável para todos os dispositivos
+- **Componentes**: Cards, filtros e navegação bem estruturados
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔧 Configuração
 
-## Learn More
+1. **Instalar dependências**:
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Configurar Firebase**:
+   - Criar projeto no Firebase Console
+   - Adicionar configuração em `src/config/firebase.ts`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Configurar API**:
+   - Atualizar endpoint GraphQL em `src/api/coffee/index.ts`
+   - Configurar headers de autenticação se necessário
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Executar aplicação**:
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+## 📱 Componentes Principais
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Header
+- Logo da aplicação
+- Nome e foto do usuário
+- Botão de logout
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### CoffeeFilters
+- Busca por nome
+- Filtro por nível de torra
+- Filtro por origem
+- Botão para limpar filtros
+
+### CoffeeCard
+- Imagem do café
+- Informações detalhadas
+- Badges de nível de torra e estoque
+- Botão de adicionar ao carrinho
+
+## 🔐 Autenticação
+
+A aplicação utiliza Firebase Authentication com:
+- Login/Logout automático
+- Persistência de sessão
+- Redirecionamento para páginas protegidas
+
+## 🌐 API GraphQL
+
+Integração com AWS AppSync para:
+- Listagem de cafés
+- Filtros e busca
+- Informações detalhadas de produtos
+
+## 🎯 Próximos Passos
+
+- [ ] Implementar carrinho de compras
+- [ ] Adicionar sistema de avaliações
+- [ ] Implementar favoritos
+- [ ] Adicionar histórico de pedidos
+- [ ] Sistema de notificações
+
+## 📄 Licença
+
+Este projeto é privado e desenvolvido para fins educacionais e comerciais.
+
+---
+
+Desenvolvido com ❤️ e ☕ para os amantes de café!
